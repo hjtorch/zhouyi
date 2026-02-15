@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周易算卦 - 古老智慧，现代解读</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <div id="home-page" class="page active">
+            <header class="header">
+                <h1>周易算卦</h1>
+                <p class="subtitle">古老智慧，现代解读</p>
+            </header>
+
+            <div class="bagua-symbol">☯</div>
+
+            <div class="method-grid">
+                <div class="method-card" onclick="startDivination('coin')">
+                    <span class="method-icon">🪙</span>
+                    <span class="method-name">三钱法</span>
+                    <span class="method-desc">模拟抛掷铜钱</span>
+                </div>
+                <div class="method-card" onclick="startDivination('time')">
+                    <span class="method-icon">🕐</span>
+                    <span class="method-name">时间起卦</span>
+                    <span class="method-desc">梅花易数</span>
+                </div>
+                <div class="method-card" onclick="startDivination('random')">
+                    <span class="method-icon">🎲</span>
+                    <span class="method-name">随机起卦</span>
+                    <span class="method-desc">一键占卜</span>
+                </div>
+                <div class="method-card" onclick="showPage('hexagram-list')">
+                    <span class="method-icon">📖</span>
+                    <span class="method-name">六十四卦</span>
+                    <span class="method-desc">卦象速查</span>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <a href="#" onclick="showPage('history-page')">📜 历史记录</a>
+                <a href="#" onclick="showPage('about-page')">📚 关于周易</a>
+            </footer>
+        </div>
+
+        <!-- 占卜页面 - 三钱法 -->
+        <div id="coin-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>三钱法占卜</h2>
+            </header>
+
+            <div class="question-input">
+                <input type="text" id="question" placeholder="请输入您想占卜的问题（可选）">
+            </div>
+
+            <div class="coin-progress">
+                <span>第 <span id="throw-count">1</span> / 6 次</span>
+            </div>
+
+            <div class="coins-container" id="coins-container">
+                <div class="coin" id="coin1">?</div>
+                <div class="coin" id="coin2">?</div>
+                <div class="coin" id="coin3">?</div>
+            </div>
+
+            <button class="throw-btn" id="throw-btn" onclick="throwCoins()">
+                点击抛掷铜钱
+            </button>
+
+            <div class="hexagram-building" id="hexagram-building">
+                <div class="line-row"><span class="line-placeholder">—</span><span class="line-label">上爻</span></div>
+                <div class="line-row"><span class="line-placeholder">—</span><span class="line-label">五爻</span></div>
+                <div class="line-row"><span class="line-placeholder">—</span><span class="line-label">四爻</span></div>
+                <div class="line-row"><span class="line-placeholder">—</span><span class="line-label">三爻</span></div>
+                <div class="line-row"><span class="line-placeholder">—</span><span class="line-label">二爻</span></div>
+                <div class="line-row"><span class="line-placeholder">—</span><span class="line-label">初爻</span></div>
+            </div>
+        </div>
+
+        <!-- 结果页面 -->
+        <div id="result-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>占卜结果</h2>
+            </header>
+
+            <div class="result-container">
+                <div class="hexagram-display">
+                    <div class="hexagram-box">
+                        <div class="hexagram-title">本卦</div>
+                        <div class="hexagram-symbol" id="original-symbol"></div>
+                        <div class="hexagram-lines" id="original-lines"></div>
+                        <div class="hexagram-name" id="original-name"></div>
+                    </div>
+                    <div class="hexagram-arrow" id="hexagram-arrow">→</div>
+                    <div class="hexagram-box" id="changed-box">
+                        <div class="hexagram-title">变卦</div>
+                        <div class="hexagram-symbol" id="changed-symbol"></div>
+                        <div class="hexagram-lines" id="changed-lines"></div>
+                        <div class="hexagram-name" id="changed-name"></div>
+                    </div>
+                </div>
+
+                <div class="interpretation">
+                    <div class="section">
+                        <h3>【卦辞】</h3>
+                        <p class="ancient-text" id="judgment"></p>
+                        <p class="explain-text" id="judgment-explain"></p>
+                    </div>
+
+                    <div class="section" id="changing-line-section">
+                        <h3>【动爻】<span id="changing-line-name"></span></h3>
+                        <p class="ancient-text" id="changing-line-text"></p>
+                        <p class="explain-text" id="changing-line-explain"></p>
+                    </div>
+
+                    <div class="section">
+                        <h3>【象曰】</h3>
+                        <p class="ancient-text" id="image-text"></p>
+                    </div>
+
+                    <div class="section">
+                        <h3>【现代解读】</h3>
+                        <p class="modern-text" id="modern-interpret"></p>
+                    </div>
+
+                    <div class="fortune-section">
+                        <h3>【运势参考】</h3>
+                        <div class="fortune-grid" id="fortune-grid"></div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="action-btn" onclick="saveRecord()">保存记录</button>
+                    <button class="action-btn primary" onclick="showPage('home-page')">再占一卦</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 六十四卦列表 -->
+        <div id="hexagram-list" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>六十四卦</h2>
+            </header>
+            <div class="hexagram-grid" id="hexagram-grid"></div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div id="history-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>历史记录</h2>
+            </header>
+            <div class="history-list" id="history-list"></div>
+            <div class="empty-state" id="empty-history">
+                <p>暂无占卜记录</p>
+            </div>
+        </div>
+
+        <!-- 关于页面 -->
+        <div id="about-page" class="page">
+            <header class="page-header">
+                <button class="back-btn" onclick="showPage('home-page')">←</button>
+                <h2>关于周易</h2>
+            </header>
+            <div class="about-content">
+                <h3>八卦基础</h3>
+                <div class="trigram-grid">
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☰</span>
+                        <span class="trigram-name">乾</span>
+                        <span class="trigram-nature">天</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☱</span>
+                        <span class="trigram-name">兑</span>
+                        <span class="trigram-nature">泽</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☲</span>
+                        <span class="trigram-name">离</span>
+                        <span class="trigram-nature">火</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☳</span>
+                        <span class="trigram-name">震</span>
+                        <span class="trigram-nature">雷</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☴</span>
+                        <span class="trigram-name">巽</span>
+                        <span class="trigram-nature">风</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☵</span>
+                        <span class="trigram-name">坎</span>
+                        <span class="trigram-nature">水</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☶</span>
+                        <span class="trigram-name">艮</span>
+                        <span class="trigram-nature">山</span>
+                    </div>
+                    <div class="trigram-item">
+                        <span class="trigram-symbol">☷</span>
+                        <span class="trigram-name">坤</span>
+                        <span class="trigram-nature">地</span>
+                    </div>
+                </div>
+
+                <h3>关于本站</h3>
+                <p>本站基于《周易》经典，提供多种传统起卦方式，仅供学习参考和娱乐。</p>
+                <p>周易是中华文化的瑰宝，蕴含着古人对宇宙万物变化规律的深刻洞察。</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/hexagrams.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
